@@ -27,7 +27,7 @@ public class StudentView extends VerticalLayout {
         grid.setItems(students);
         grid.setSelectionMode(Grid.SelectionMode.SINGLE);
 
-        Button addButton = new Button("Add student", event -> {
+        Button addButton = new Button("Add new student", event -> {
             String name = nameField.getValue().trim();
             String email = emailField.getValue().trim();
 
@@ -81,7 +81,7 @@ public class StudentView extends VerticalLayout {
         });
 
         add(
-            new H1("Student Management"),
+            new H1("Student Management App"),
             nameField,
             emailField,
             addButton,
