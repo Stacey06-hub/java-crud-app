@@ -1,4 +1,3 @@
-
 package com.example.demo;
 
 import com.vaadin.flow.component.button.Button;
@@ -19,23 +18,25 @@ public class StudentView extends VerticalLayout {
 
     private final TextField nameField = new TextField("Name");
     private final TextField emailField = new TextField("Email");
+    private final TextField groupNumberField = new TextField("Group Number");
 
     private long nextId = 1;
 
     public StudentView() {
-        grid.setColumns("id", "name", "email");
+        grid.setColumns("id", "name", "email", "groupNumber");
         grid.setItems(students);
         grid.setSelectionMode(Grid.SelectionMode.SINGLE);
 
-        Button addButton = new Button("Add new student", event -> {
+        Button addButton = new Button("Add student", event -> {
             String name = nameField.getValue().trim();
             String email = emailField.getValue().trim();
+            String groupNumber = groupNumberField.getValue().trim();
 
-            if (name.isEmpty() || email.isEmpty()) {
+            if (name.isEmpty() || email.isEmpty() || groupNumber.isEmpty()) {
                 return;
             }
 
-            students.add(new Student(nextId++, name, email));
+            students.add(new Student(nextId++, name, email, groupNumber));
             refreshGrid();
             clearFields();
         });
@@ -46,6 +47,9 @@ public class StudentView extends VerticalLayout {
             if (selected != null) {
                 nameField.setValue(selected.getName());
                 emailField.setValue(selected.getEmail());
+                groupNumberField.setValue(
+                    selected.getGroupNumber() != null ? selected.getGroupNumber() : ""
+                );
             }
         });
 
@@ -58,13 +62,15 @@ public class StudentView extends VerticalLayout {
 
             String name = nameField.getValue().trim();
             String email = emailField.getValue().trim();
+            String groupNumber = groupNumberField.getValue().trim();
 
-            if (name.isEmpty() || email.isEmpty()) {
+            if (name.isEmpty() || email.isEmpty() || groupNumber.isEmpty()) {
                 return;
             }
 
             selected.setName(name);
             selected.setEmail(email);
+            selected.setGroupNumber(groupNumber);
 
             refreshGrid();
             clearFields();
@@ -81,9 +87,10 @@ public class StudentView extends VerticalLayout {
         });
 
         add(
-            new H1("Student Management App"),
+            new H1("Student Management"),
             nameField,
             emailField,
+            groupNumberField,
             addButton,
             loadButton,
             updateButton,
@@ -99,6 +106,6 @@ public class StudentView extends VerticalLayout {
     private void clearFields() {
         nameField.clear();
         emailField.clear();
+        groupNumberField.clear();
     }
 }
-
